@@ -1,0 +1,45 @@
+# Career timeline, most recent first. Update at the end of each month.
+- id: just
+  order: 1
+  when: { en: Sep 2026 – on hold, fr: Sept. 2026 – en pause }
+  kind: { en: School, fr: École }
+  title:
+    en: BBA · Jiangsu University of Science and Technology
+    fr: BBA · Jiangsu University of Science and Technology
+  detail:
+    en: Zhenjiang, China. Partial scholarship.
+    fr: Zhenjiang, Chine. Bourse partielle.
+- id: nassitech
+  order: 2
+  when: { en: Feb 2026 – now, fr: Févr. 2026 – aujourd'hui }
+  kind: { en: Founder, fr: Fondateur }
+  title:
+    en: NassiTech Solutions · Yaoundé
+    fr: NassiTech Solutions · Yaoundé
+  detail:
+    en: 'Software studio: web and mobile products delivered to clients, including klnda.'
+    fr: 'Studio logiciel : produits web et mobiles livrés à des clients, dont klnda.'
+- id: upwork
+  order: 3
+  when: { en: Jan 2026 – now, fr: Janv. 2026 – aujourd'hui }
+  kind: { en: Freelance, fr: Freelance }
+  title: { en: Developer · Upwork, fr: Développeur · Upwork }
+  detail:
+    en: Development projects delivered to clients, remotely.
+    fr: Projets de développement livrés à des clients, à distance.
+- id: keyce
+  order: 4
+  when: { en: Sep 2022 – Jun 2024, fr: Sept. 2022 – juin 2024 }
+  kind: { en: School, fr: École }
+  title:
+    en: Two-year degree in Computer Science and AI · Keyce Informatique
+    fr: Bac+2 Informatique et Intelligence Artificielle · Keyce Informatique
+  detail: { en: 'Yaoundé, Cameroon.', fr: 'Yaoundé, Cameroun.' }
+- id: certifications
+  order: 5
+  when: { en: Ongoing, fr: En cours }
+  kind: { en: Certifications, fr: Certifications }
+  title: { en: Added as I earn them, fr: Ajoutées au fil de l'eau }
+  detail:
+    en: Udemy and free courses so far.
+    fr: Des cours Udemy et des formations gratuites pour l'instant.

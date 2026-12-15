@@ -1,0 +1,43 @@
+---
+import { getCollection } from 'astro:content';
+import { t, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const s = t(locale);
+const entries = (await getCollection('log')).sort((a, b) => b.data.month.localeCompare(a.data.month));
+const monthLabel = (m: string) =>
+  new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' : 'fr-FR', { month: 'short', year: 'numeric', timeZone: 'UTC' })
+    .format(new Date(`${m}-01T00:00:00Z`))
+    .toUpperCase();
+---
+
+<section id="log" class="bg-navy-deep" aria-labelledby="log-title">
+  <div class="mx-auto flex max-w-[1200px] flex-col gap-10 px-6 py-28">
+    <div class="io flex flex-col gap-3">
+      <p class="rv kicker m-0">{s.logKicker}</p>
+      <h2 id="log-title" class="rv display m-0 text-5xl text-white md:text-[64px] [--d:.1s]">
+        {s.logTitle}
+      </h2>
+    </div>
+    {entries.length === 0 ? (
+      <p class="io m-0 rounded-[20px] border border-dashed border-gold/50 p-7 text-[15px] text-sky">
+        <span class="rv block">{s.logEmpty}</span>
+      </p>
+    ) : (
+      <div class="io grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-5">
+        {entries.map((l) => (
+          <article class="lcard rv flex flex-col gap-3 rounded-[20px] border border-sky/18 bg-navy p-7">
+            <time datetime={l.data.month} class="self-start rounded-full bg-brown px-2.5 py-1 font-mono text-xs text-gold">
+              {monthLabel(l.data.month)}
+            </time>
+            <h3 class="m-0 text-[19px] font-semibold text-white">{l.data.title[locale]}</h3>
+            <p class="m-0 text-[15px] leading-relaxed text-sky">{l.data.summary[locale]}</p>
+          </article>
+        ))}
+      </div>
+    )}
+  </div>
+</section>

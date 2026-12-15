@@ -1,0 +1,25 @@
+# Open-source contributions. Each link must point to GitHub.
+- id: hiero-63
+  order: 1
+  repo: hiero-hackers/sdk-automations
+  href: https://github.com/hiero-hackers/sdk-automations/pull/63
+  what: { en: 'Merged PR #63: a Claude Code skill', fr: 'PR #63 fusionnée : une skill Claude Code' }
+- id: hiero-83
+  order: 2
+  repo: hiero-hackers/sdk-automations
+  href: https://github.com/hiero-hackers/sdk-automations/pull/83
+  what: { en: 'Merged PR #83: Prettier integration', fr: 'PR #83 fusionnée : intégration de Prettier' }
+- id: cleaneda
+  order: 3
+  repo: loicnaoussi/cleaneda
+  href: https://github.com/loicnaoussi/cleaneda
+  what:
+    en: Data cleaning and EDA pipeline (Python)
+    fr: Pipeline de nettoyage et d'analyse de données (Python)
+- id: repo-doctor
+  order: 4
+  repo: loicnaoussi/repo-doctor
+  href: https://github.com/loicnaoussi/repo-doctor
+  what:
+    en: Diagnoses repos for new contributors (TypeScript)
+    fr: Diagnostic des dépôts pour les nouveaux contributeurs (TypeScript)

@@ -1,0 +1,101 @@
+---
+import { t, localePath, type Locale } from '../i18n/ui';
+import { mosaic } from '../lib/art';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const s = t(locale);
+const other = locale === 'en' ? 'fr' : 'en';
+const words = 'Loïc Naoussi'.split(' ');
+---
+
+<section id="top" class="hero io relative h-[920px] overflow-hidden bg-navy-deep" data-hero aria-labelledby="hero-name">
+  <span class="glowspot" data-glow aria-hidden="true"></span>
+  <div class="mosaic" data-mosaic role="img" aria-label={s.portraitAlt}>
+    {mosaic.map(() => (
+      <span class="mt" />
+    ))}
+  </div>
+
+  <header class="hero-bar absolute inset-x-0 top-0 z-[4] grid grid-cols-4 gap-4 px-8 py-[22px] text-[13px] leading-normal">
+    <a href={localePath(locale, '#top')} aria-label={s.home} class="hero-fade display text-[30px] text-gold no-underline [--d:.2s]">
+      LN
+    </a>
+    <div class="hero-fade [--d:.3s]">
+      <span class="text-sky">{s.currently}</span>
+      <br />
+      <span class="text-white">{s.currentlyValue}</span>
+    </div>
+    <div class="hero-fade [--d:.4s]">
+      <span class="text-sky">{s.basedIn}</span>
+      <br />
+      <span class="text-white">
+        {s.basedInValue} (<time data-clock>GMT+1</time>)
+      </span>
+    </div>
+    <nav aria-label={s.navigation} class="hero-nav hero-fade flex flex-wrap items-start justify-end gap-[18px] [--d:.5s]">
+      <div>
+        <span class="text-sky">{s.navigation}</span>
+        <br />
+        <a href="#work" class="text-white no-underline">
+          {s.nav.work}
+        </a>
+        {', '}
+        <a href="#journey" class="text-white no-underline">
+          {s.nav.journey}
+        </a>
+        {', '}
+        <a href="#log" class="text-white no-underline">
+          {s.nav.log}
+        </a>
+        {', '}
+        <a href="#contact" class="text-white no-underline">
+          {s.nav.contact}
+        </a>
+      </div>
+      <div class="flex overflow-hidden rounded-full border border-sky/35 text-xs font-semibold" role="group" aria-label={s.langLabel}>
+        <span class="flex min-h-[34px] items-center bg-gold px-3 text-navy" aria-current="true" lang={locale}>
+          {locale.toUpperCase()}
+        </span>
+        <a href={localePath(other)} hreflang={other} lang={other} class="flex min-h-[34px] items-center px-3 text-sky no-underline">
+          {other.toUpperCase()}
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="hero-intro absolute inset-x-8 bottom-[196px] z-[4] flex flex-wrap items-end justify-between gap-6">
+    <div class="flex max-w-[360px] flex-col gap-2.5">
+      <p class="rv m-0 font-mono text-xs tracking-[0.08em] text-gold uppercase [--d:1.6s]">{s.role}</p>
+      <p class="rv m-0 text-[15px] leading-relaxed text-mist [--d:1.75s]">{s.intro}</p>
+    </div>
+    <a
+      href="#work"
+      class="cta-pill rv inline-flex min-h-11 items-center gap-3 rounded-full border border-sky/45 py-0 pr-2 pl-[18px] text-sm text-white no-underline [--d:1.9s]"
+    >
+      {s.explore}
+      <span aria-hidden="true" class="inline-flex size-[30px] items-center justify-center rounded-full border border-sky/45">
+        <span class="bounce">↓</span>
+      </span>
+    </a>
+  </div>
+
+  <h1
+    id="hero-name"
+    class="hero-h1 display absolute inset-x-6 bottom-2 z-[4] m-0 text-[208px] leading-[0.9] tracking-[-0.02em] whitespace-nowrap text-ivory"
+    aria-label="Loïc Naoussi"
+  >
+    <span aria-hidden="true" data-split="0.9,0.05">
+      {words.map((w) => (
+        <span class="w">
+          {Array.from(w).map((c) => (
+            <span class="ch">{c}</span>
+          ))}
+          &#160;
+        </span>
+      ))}
+    </span>
+  </h1>
+</section>

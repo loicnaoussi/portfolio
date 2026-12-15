@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import { t, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const s = t(locale);
+const items = (await getCollection('oss')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<section id="oss" aria-labelledby="oss-title">
+  <div class="mx-auto flex max-w-[1200px] flex-col gap-10 px-6 py-28">
+    <div class="io flex flex-col gap-3">
+      <p class="rv kicker m-0">{s.ossKicker}</p>
+      <h2 id="oss-title" class="rv display m-0 text-5xl text-white md:text-[64px] [--d:.1s]">
+        {s.ossTitle}
+      </h2>
+    </div>
+    <ul class="io m-0 list-none overflow-hidden rounded-[20px] border border-sky/18 p-0">
+      {items.map((o) => (
+        <li class="orow rv border-b border-sky/12 last:border-b-0">
+          <a
+            href={o.data.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex flex-wrap justify-between gap-3 px-7 py-[22px] no-underline"
+          >
+            <span class="font-mono text-[15px] text-white">{o.data.repo}</span>
+            <span class="text-[15px] text-sky">{o.data.what[locale]}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

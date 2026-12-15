@@ -1,0 +1,118 @@
+---
+import { getCollection } from 'astro:content';
+import { t, type Locale } from '../i18n/ui';
+import { cloud, ART_CELLS } from '../lib/art';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const s = t(locale);
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const total = projects.length;
+const isExternal = (href: string) => href.startsWith('http');
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<section id="work" class="work" data-work data-total={total} aria-label={s.workLabel}>
+  <div class="stage" data-stage>
+    <div class="cloud" aria-hidden="true">
+      <div class="ctiles">
+        {cloud.map(() => (
+          <span class="ct" />
+        ))}
+      </div>
+      <div class="wcards">
+        {projects.map((p, i) => (
+          <div class:list={['wcard', `wcard-${p.data.theme}`, { on: i === 0 }]} data-card={i}>
+            <span class="font-mono text-[11px]">
+              {pad(i + 1)} · {p.data.label[locale]}
+            </span>
+            {p.data.theme !== 'outline' && <span class="display text-3xl">{p.data.title}</span>}
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="wpanels">
+      {projects.map((p, i) => (
+        <article class:list={['wpanel', { on: i === 0 }]} data-panel={i} aria-labelledby={`work-${p.id}`}>
+          <div class="pi flex items-center justify-between [--d:0s]">
+            <span class="font-mono text-xs text-sky">
+              {pad(i + 1)} / {pad(total)}
+            </span>
+            <a
+              href={p.data.link.href}
+              class="text-[13px]"
+              {...(isExternal(p.data.link.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            >
+              {p.data.link.label[locale]}
+            </a>
+          </div>
+          <span class="pi text-xs text-sky [--d:.05s]">{p.data.sub[locale]}</span>
+          <h2 id={`work-${p.id}`} class="pi display m-0 text-[52px] text-white [--d:.1s]">
+            {p.data.title}
+          </h2>
+          <p class="pi m-0 text-sm leading-relaxed [--d:.15s]">{p.data.summary[locale]}</p>
+          {p.data.image ? (
+            <img
+              class="pi shot [--d:.2s]"
+              src={p.data.image.src}
+              alt={p.data.image.alt[locale]}
+              width="960"
+              height="600"
+              loading="lazy"
+              decoding="async"
+            />
+          ) : (
+            <div class:list={['art pi [--d:.2s]', `art-${p.data.theme}`]} aria-hidden="true">
+              <div class="art-in">
+                {Array.from({ length: ART_CELLS }, () => (
+                  <span />
+                ))}
+              </div>
+            </div>
+          )}
+          <ul class="pi m-0 list-disc pl-[18px] text-[13px] leading-relaxed text-mist [--d:.25s]">
+            {p.data.bullets.map((b) => (
+              <li>{b[locale]}</li>
+            ))}
+          </ul>
+          <div class="pi flex flex-wrap items-center justify-between gap-3 rounded-[14px] bg-royal/55 px-4 py-3.5 [--d:.3s]">
+            <div>
+              <span class="text-[11px] text-sky">{s.ctaKicker}</span>
+              <br />
+              <span class="display text-[22px] text-white">{s.ctaLine}</span>
+            </div>
+            <a
+              href="#contact"
+              class="btn-gold inline-flex min-h-11 items-center rounded-full bg-gold px-[18px] text-sm font-semibold text-navy no-underline"
+            >
+              {s.ctaButton}
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="wbar" aria-hidden="true">
+      <span></span>
+    </div>
+    <div class="wcount absolute bottom-7 left-[560px] flex items-baseline gap-3.5" aria-hidden="true">
+      <span class="display text-[64px] text-white" data-count-n>
+        01
+      </span>
+      <span class="display text-[28px] text-gold" data-count-title>
+        {projects[0]?.data.title}
+      </span>
+    </div>
+    <div class="wfoot absolute right-8 bottom-8 flex items-center gap-4 text-xs text-sky">
+      <span aria-hidden="true">
+        <span data-count-k>1</span> {s.of} {total} {s.works}
+      </span>
+      <a href="#top" class="inline-flex min-h-9 items-center rounded-full bg-ivory px-3.5 text-navy no-underline">
+        ↺ {s.backToTop}
+      </a>
+    </div>
+  </div>
+</section>
