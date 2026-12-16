@@ -1,0 +1,45 @@
+---
+import '../styles/global.css';
+import { t, localePath, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const s = t(locale);
+const canonical = new URL(localePath(locale), Astro.site);
+const alternates = (['en', 'fr'] as const).map((l) => ({ l, href: new URL(localePath(l), Astro.site).href }));
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{s.metaTitle}</title>
+    <meta name="description" content={s.metaDescription} />
+    <link rel="canonical" href={canonical.href} />
+    {alternates.map(({ l, href }) => (
+      <link rel="alternate" hreflang={l} href={href} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site).href} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={s.metaTitle} />
+    <meta property="og:description" content={s.metaDescription} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:locale" content={locale === 'en' ? 'en_US' : 'fr_FR'} />
+    <meta name="theme-color" content="#14243A" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/art.css" />
+  </head>
+  <body>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-gold focus:px-4 focus:py-2 focus:text-navy"
+    >
+      {s.skip}
+    </a>
+    <slot />
+  </body>
+</html>

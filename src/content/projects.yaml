@@ -1,0 +1,108 @@
+# Work shown in the fly-through, in order. Client work only with the client's written agreement,
+# screenshots on sample data only. OPEP is NOT listed: no agreement from its owner.
+- id: klnda
+  order: 1
+  title: klnda
+  theme: gold
+  label: { en: SaaS, fr: SaaS }
+  sub:
+    en: Bilingual SaaS · in production at klnda.cm
+    fr: SaaS bilingue · en production sur klnda.cm
+  summary:
+    en: Appointment booking for businesses in Cameroon, FR/EN. Built for a client from the specification and UI design to production, then handed over.
+    fr: Prise de rendez-vous pour les entreprises au Cameroun, en français et en anglais. Construit pour un client, du cahier des charges et du design jusqu'à la mise en production, puis remis au client.
+  bullets:
+    - en: 'No double booking: enforced by a PostgreSQL exclusion constraint.'
+      fr: "Aucune double réservation : garanti par une contrainte d'exclusion PostgreSQL."
+    - en: MTN MoMo and Orange Money through SasPay, HMAC-signed.
+      fr: MTN MoMo et Orange Money via SasPay, avec signature HMAC.
+    - en: Reminders by WhatsApp, email and SMS fallback.
+      fr: Rappels par WhatsApp, e-mail et SMS de secours.
+  link:
+    href: https://klnda.cm
+    label: { en: Visit klnda.cm, fr: Voir klnda.cm }
+  image:
+    src: /images/work/klnda-home.webp
+    alt:
+      en: 'klnda home page: book a barber without a phone call'
+      fr: "Page d'accueil de klnda : réserver un barbier sans passer un appel"
+
+- id: famili
+  order: 2
+  title: Famili
+  theme: royal
+  label: { en: Family app, fr: Appli famille }
+  sub:
+    en: Personal project · mobile app
+    fr: Projet personnel · application mobile
+  summary:
+    en: A mobile app to run family life in one place.
+    fr: Une application mobile pour organiser la vie de famille au même endroit.
+  bullets:
+    - en: Shared tasks for the whole family.
+      fr: Des tâches partagées par toute la famille.
+    - en: A family group chat.
+      fr: Une discussion de groupe familiale.
+    - en: Appointments and events.
+      fr: Les rendez-vous et les événements.
+  link:
+    href: '#contact'
+    label: { en: Ask about it, fr: En savoir plus }
+
+- id: cleaneda
+  order: 3
+  title: cleaneda
+  theme: sky
+  label: { en: Python, fr: Python }
+  sub:
+    en: Open source · Python · MIT
+    fr: Open source · Python · MIT
+  summary:
+    en: Data cleaning and exploratory data analysis in one scikit-learn-style pipeline.
+    fr: Le nettoyage et l'analyse exploratoire des données dans un seul pipeline, dans le style de scikit-learn.
+  bullets:
+    - en: A .fit() / .transform() API for types, missing values, duplicates and outliers.
+      fr: Une API .fit() / .transform() pour les types, les valeurs manquantes, les doublons et les valeurs aberrantes.
+    - en: Exports the exact steps it applied as a JSON/YAML config you can replay.
+      fr: Exporte les étapes appliquées dans une configuration JSON/YAML que l'on peut rejouer.
+    - en: Before/after EDA report in HTML with Plotly charts.
+      fr: Rapport d'analyse avant/après en HTML, avec des graphiques Plotly.
+  link:
+    href: https://github.com/loicnaoussi/cleaneda
+    label: { en: View on GitHub, fr: Voir sur GitHub }
+
+- id: repo-doctor
+  order: 4
+  title: repo-doctor
+  theme: brown
+  label: { en: TypeScript, fr: TypeScript }
+  sub:
+    en: Open source · TypeScript
+    fr: Open source · TypeScript
+  summary:
+    en: Diagnoses public repositories from the point of view of a new contributor.
+    fr: Diagnostique les dépôts publics du point de vue d'un nouveau contributeur.
+  bullets:
+    - en: Written in TypeScript.
+      fr: Écrit en TypeScript.
+  link:
+    href: https://github.com/loicnaoussi/repo-doctor
+    label: { en: View on GitHub, fr: Voir sur GitHub }
+
+- id: mlops
+  order: 5
+  title: MLOps, soon
+  theme: outline
+  label: { en: MLOps, soon, fr: MLOps, bientôt }
+  sub:
+    en: Next chapter
+    fr: Prochain chapitre
+  summary:
+    en: Now learning to put ML models in production, in public. Follow along in the learning log.
+    fr: J'apprends à mettre des modèles de ML en production, en public. Suivez-moi dans le journal d'apprentissage.
+  bullets:
+    - en: Monthly entries in the MLOps learning log.
+      fr: Une entrée par mois dans le journal d'apprentissage MLOps.
+  link:
+    href: '#log'
+    label: { en: Open the log, fr: Ouvrir le journal }

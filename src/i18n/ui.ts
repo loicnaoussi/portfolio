@@ -1,0 +1,91 @@
+export const locales = ['en', 'fr'] as const;
+export type Locale = (typeof locales)[number];
+
+/** Interface strings. Content (projects, journey…) lives in src/content. */
+export const ui = {
+  en: {
+    metaTitle: 'Loïc Joel Naoussi · Aspiring MLOps Engineer · Full-Stack Web & Mobile Developer',
+    metaDescription:
+      'Portfolio of Loïc Joel Naoussi, founder of NassiTech Solutions in Yaoundé: web and mobile products for businesses, and a public MLOps learning log.',
+    skip: 'Skip to content',
+    home: 'Home',
+    currently: 'Currently:',
+    currentlyValue: 'Founder, NassiTech Solutions',
+    basedIn: 'Based in:',
+    basedInValue: 'Yaoundé, Cameroon',
+    navigation: 'Navigation:',
+    nav: { work: 'Work', journey: 'Journey', log: 'Log', contact: 'Contact' },
+    langLabel: 'Language',
+    portraitAlt: 'Portrait of Loïc Joel Naoussi drawn as a mosaic of small tiles',
+    role: 'Aspiring MLOps Engineer · Full-Stack Web & Mobile Developer',
+    intro:
+      'I build and ship software that real businesses pay for, from the interface to Mobile Money payments. Now learning to put ML models in production, in public. Scroll to fly through the work.',
+    explore: 'Explore the work',
+    workLabel: 'Selected work',
+    of: 'of',
+    works: 'works',
+    close: 'Close',
+    backToTop: 'Back to top',
+    ctaKicker: 'Have a product in mind?',
+    ctaLine: "Let's build it together.",
+    ctaButton: 'Start a project',
+    journeyKicker: 'Journey',
+    journeyTitle: 'Positions, schools, certifications.',
+    journeyText: 'Updated at the end of every month. The Git history of this site is the record of my career.',
+    logKicker: 'MLOps learning log',
+    logTitle: 'Learning in public, month by month.',
+    logEmpty: 'The first entry lands at the end of December 2026.',
+    ossKicker: 'Open source',
+    ossTitle: 'Contributions, on GitHub.',
+    contactKicker: 'Contact',
+    contactTitle: 'Your product could be next.',
+    contactText: 'Web and mobile apps for businesses in Cameroon and abroad, with local payments built in.',
+    rights: '© 2026 Loïc Joel Naoussi',
+    updated: 'Last updated:',
+  },
+  fr: {
+    metaTitle: 'Loïc Joel Naoussi · Ingénieur MLOps en devenir · Développeur web et mobile',
+    metaDescription:
+      "Portfolio de Loïc Joel Naoussi, fondateur de NassiTech Solutions à Yaoundé : des produits web et mobiles pour les entreprises, et un journal d'apprentissage MLOps public.",
+    skip: 'Aller au contenu',
+    home: 'Accueil',
+    currently: 'Actuellement :',
+    currentlyValue: 'Fondateur, NassiTech Solutions',
+    basedIn: 'Basé à :',
+    basedInValue: 'Yaoundé, Cameroun',
+    navigation: 'Navigation :',
+    nav: { work: 'Projets', journey: 'Parcours', log: 'Journal', contact: 'Contact' },
+    langLabel: 'Langue',
+    portraitAlt: 'Portrait de Loïc Joel Naoussi dessiné en mosaïque de petites tuiles',
+    role: 'Ingénieur MLOps en devenir · Développeur web et mobile',
+    intro:
+      "Je conçois et je livre des logiciels que de vraies entreprises paient, de l'interface aux paiements Mobile Money. J'apprends aujourd'hui à mettre des modèles de ML en production, en public. Faites défiler pour traverser les projets.",
+    explore: 'Voir les projets',
+    workLabel: 'Projets choisis',
+    of: 'sur',
+    works: 'projets',
+    close: 'Fermer',
+    backToTop: 'Retour en haut',
+    ctaKicker: 'Un produit en tête ?',
+    ctaLine: 'Construisons-le ensemble.',
+    ctaButton: 'Démarrer un projet',
+    journeyKicker: 'Parcours',
+    journeyTitle: 'Postes, écoles, certifications.',
+    journeyText: "Mis à jour à la fin de chaque mois. L'historique Git de ce site est la mémoire de ma carrière.",
+    logKicker: "Journal d'apprentissage MLOps",
+    logTitle: 'Apprendre en public, mois après mois.',
+    logEmpty: 'La première entrée arrive fin décembre 2026.',
+    ossKicker: 'Open source',
+    ossTitle: 'Contributions, sur GitHub.',
+    contactKicker: 'Contact',
+    contactTitle: 'Votre produit pourrait être le prochain.',
+    contactText: 'Des applications web et mobiles pour les entreprises au Cameroun et ailleurs, avec les paiements locaux intégrés.',
+    rights: '© 2026 Loïc Joel Naoussi',
+    updated: 'Dernière mise à jour :',
+  },
+} as const;
+
+export const t = (locale: Locale) => ui[locale];
+
+/** Path of the same page in another locale ("/" ↔ "/fr/"). */
+export const localePath = (locale: Locale, hash = '') => (locale === 'en' ? '/' : '/fr/') + hash;

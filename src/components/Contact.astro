@@ -1,0 +1,64 @@
+---
+import { t, type Locale } from '../i18n/ui';
+import { drift } from '../lib/art';
+import { email, links, lastUpdated } from '../data/site';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const s = t(locale);
+const words = s.contactTitle.split(' ');
+const updated = new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' : 'fr-FR', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
+  new Date(`${lastUpdated}-01T00:00:00Z`),
+);
+---
+
+<section id="contact" class="relative overflow-hidden bg-royal" aria-labelledby="contact-title">
+  <div aria-hidden="true">
+    {drift.map(() => (
+      <span class="drift" />
+    ))}
+  </div>
+  <div class="io relative mx-auto flex max-w-[1200px] flex-col items-start gap-6 px-6 py-[120px]">
+    <p class="rv kicker m-0">{s.contactKicker}</p>
+    <h2 id="contact-title" class="display m-0 max-w-[900px] text-6xl leading-[0.95] text-white md:text-8xl" aria-label={s.contactTitle}>
+      <span aria-hidden="true" data-split="0,0.025">
+        {words.map((w) => (
+          <span class="w">
+            {Array.from(w).map((c) => (
+              <span class="ch">{c}</span>
+            ))}
+            &#160;
+          </span>
+        ))}
+      </span>
+    </h2>
+    <p class="rv m-0 max-w-[600px] text-lg leading-relaxed [--d:.5s]">{s.contactText}</p>
+    <div class="rv flex flex-wrap gap-3 [--d:.65s]">
+      <a
+        href={`mailto:${email}`}
+        class="btn-gold inline-flex min-h-[52px] items-center rounded-full bg-gold px-[26px] font-semibold text-navy no-underline"
+      >
+        {email}
+      </a>
+      {links.map((k) => (
+        <a
+          href={k.href}
+          target="_blank"
+          rel="noopener noreferrer me"
+          class="lnk inline-flex min-h-[52px] items-center rounded-full border border-white/70 px-[22px] font-medium text-white no-underline"
+        >
+          {k.label}
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<footer class="mx-auto flex max-w-[1200px] flex-wrap justify-between gap-3 px-6 py-8 text-sm text-sky">
+  <span>{s.rights}</span>
+  <span>
+    {s.updated} <time datetime={lastUpdated}>{updated}</time>
+  </span>
+</footer>

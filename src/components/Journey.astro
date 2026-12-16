@@ -1,0 +1,39 @@
+---
+import { getCollection } from 'astro:content';
+import { t, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const s = t(locale);
+const items = (await getCollection('journey')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<section id="journey" aria-labelledby="journey-title">
+  <div class="mx-auto flex max-w-[1200px] flex-wrap gap-14 px-6 py-28">
+    <div class="io flex flex-[1_1_320px] flex-col gap-3">
+      <p class="rv kicker m-0">{s.journeyKicker}</p>
+      <h2 id="journey-title" class="rv display m-0 text-5xl text-white md:text-[64px] [--d:.1s]">
+        {s.journeyTitle}
+      </h2>
+      <p class="rv m-0 text-[15px] leading-relaxed text-sky [--d:.2s]">{s.journeyText}</p>
+    </div>
+    <ol
+      class="jlist relative m-0 flex min-w-0 flex-[999_1_560px] list-none flex-col gap-[34px] border-l-2 border-amber/50 py-0 pr-0 pl-8"
+      data-jlist
+    >
+      <li aria-hidden="true" class="jline"></li>
+      {items.map((j) => (
+        <li class="jitem io relative flex flex-col gap-1.5">
+          <span aria-hidden="true" class="jdot absolute top-1 -left-[42px] size-4 rounded-full border-[3px] border-navy bg-gold" />
+          <span class="rv font-mono text-[13px] text-sky">
+            {j.data.when[locale]} · {j.data.kind[locale]}
+          </span>
+          <h3 class="rv m-0 text-[21px] font-semibold text-white [--d:.08s]">{j.data.title[locale]}</h3>
+          <p class="rv m-0 text-[15px] leading-relaxed [--d:.16s]">{j.data.detail[locale]}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
