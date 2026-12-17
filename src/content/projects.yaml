@@ -128,3 +128,14 @@
       alt:
         en: Taskdesk settings in French, with Français selected next to English and Deutsch
         fr: Les paramètres de Taskdesk en français, avec Français choisi à côté d'English et Deutsch
+  gallery:
+    - src: /images/work/repo-doctor-young.webp
+      caption: { en: 'repo-doctor: a young project', fr: 'repo-doctor : un jeune projet' }
+      alt:
+        en: 'repo-doctor on a sample repository: 3 of 7 checks failed, each explained in plain language'
+        fr: "repo-doctor sur un dépôt d'exemple : 3 vérifications sur 7 échouent, chacune expliquée simplement"
+    - src: /images/work/repo-doctor-healthy.webp
+      caption: { en: 'repo-doctor: a healthy project', fr: 'repo-doctor : un projet en bonne santé' }
+      alt:
+        en: 'repo-doctor on a multi-maintainer project: all 7 checks passed'
+        fr: 'repo-doctor sur un projet à plusieurs mainteneurs : les 7 vérifications passent'
