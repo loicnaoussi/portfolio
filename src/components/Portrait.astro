@@ -1,0 +1,33 @@
+---
+/** Loïc's portrait card: photo, name, place and the two roles. Used in the hero and in the journey. */
+import { t, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  class?: string;
+  /** The hero copy is above the fold: load it right away instead of lazily. */
+  eager?: boolean;
+}
+const { locale, class: className, eager = false } = Astro.props;
+const s = t(locale);
+---
+
+<figure class:list={['portrait', className]}>
+  <img
+    src="/images/loic.webp"
+    width="674"
+    height="900"
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : 'auto'}
+    decoding="async"
+    alt={s.portraitAlt}
+  />
+  <figcaption>
+    <span class="pname">Loïc Joel Naoussi</span>
+    <span class="pplace">{s.place}</span>
+    <span class="pchips">
+      <span>MLOps</span>
+      <span>Full-stack</span>
+    </span>
+  </figcaption>
+</figure>

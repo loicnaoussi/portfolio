@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import SectionHead from './SectionHead.astro';
+import Portrait from './Portrait.astro';
 import { t, type Locale } from '../i18n/ui';
 
 interface Props {
@@ -24,17 +25,7 @@ const monthName = (m: string) =>
     <SectionHead num="04" kicker={s.journeyKicker} title={s.journeyTitle} />
 
     <div class="jgrid">
-      <figure class="portrait rv">
-        <img src="/images/loic.webp" width="674" height="900" loading="lazy" decoding="async" alt={s.portraitAlt} />
-        <figcaption>
-          <span class="pname">Loïc Joel Naoussi</span>
-          <span class="pplace">{s.place}</span>
-          <span class="pchips">
-            <span>MLOps</span>
-            <span>Full-stack</span>
-          </span>
-        </figcaption>
-      </figure>
+      <Portrait locale={locale} class="rv" />
 
       <div class="jcol">
         <div class="bio rv">

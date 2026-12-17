@@ -125,7 +125,9 @@ function start(THREE: typeof THREE_NS, canvas: HTMLCanvasElement) {
     camera.updateProjectionMatrix();
     const wide = camera.aspect > 1.1;
     if (wide) {
-      core.position.set(2.6, 0.1, 0);
+      // Behind the portrait card, which sits in the right quarter of the screen.
+      const halfW = Math.tan((camera.fov * Math.PI) / 360) * camera.position.z * camera.aspect;
+      core.position.set(halfW * 0.52, 0.1, 0);
       core.scale.setScalar(1);
       const squeeze = Math.min(1, camera.aspect / 1.6);
       for (const s of shapes) {
