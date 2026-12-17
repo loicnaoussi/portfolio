@@ -1,4 +1,5 @@
 ---
+import Portrait from './Portrait.astro';
 import { t, type Locale } from '../i18n/ui';
 
 interface Props {
@@ -19,58 +20,47 @@ const parts: Part[] = [...split(h.a), { text: h.data, kind: 'data' }, ...split(h
   <div class="hero-glow" aria-hidden="true"></div>
 
   <div class="wrap hero-in">
-    <ul class="tags">
-      {s.tags.map((tag) => (
-        <li>{tag}</li>
-      ))}
-    </ul>
-    <div class="me">
-      <img
-        class="me-photo"
-        src="/images/loic-avatar.webp"
-        width="240"
-        height="240"
-        decoding="async"
-        fetchpriority="high"
-        alt={s.portraitAlt}
-      />
-      <div class="me-text">
-        <p class="me-name">Loïc Joel Naoussi</p>
-        <p class="status">
-          <span class="dot"></span>
-          {s.status}
-        </p>
+    <div class="hero-text">
+      <ul class="tags">
+        {s.tags.map((tag) => (
+          <li>{tag}</li>
+        ))}
+      </ul>
+      <p class="status">
+        <span class="dot"></span>
+        {s.status}
+      </p>
+
+      <h1 class="headline">
+        {parts.map((p) => (
+          <Fragment>
+            <span class="w">
+              {p.kind === 'data' ? (
+                <mark class="hl-lime">{p.text}</mark>
+              ) : p.kind === 'products' ? (
+                <em class="hl-orange">{p.text}</em>
+              ) : (
+                p.text
+              )}
+            </span>{' '}
+          </Fragment>
+        ))}
+      </h1>
+
+      <p class="lead">{s.lead}</p>
+      <div class="cta">
+        <a class="btn btn-lime" href="#contact">
+          {s.startProject}{' '}
+          <span class="btn-arrow" aria-hidden="true">
+            ↗
+          </span>
+        </a>
+        <a class="btn btn-ghost" href="#work">
+          {s.seeWork}
+        </a>
       </div>
     </div>
-
-    <h1 class="headline">
-      {parts.map((p) => (
-        <Fragment>
-          <span class="w">
-            {p.kind === 'data' ? (
-              <mark class="hl-lime">{p.text}</mark>
-            ) : p.kind === 'products' ? (
-              <em class="hl-orange">{p.text}</em>
-            ) : (
-              p.text
-            )}
-          </span>{' '}
-        </Fragment>
-      ))}
-    </h1>
-
-    <p class="lead">{s.lead}</p>
-    <div class="cta">
-      <a class="btn btn-lime" href="#contact">
-        {s.startProject}{' '}
-        <span class="btn-arrow" aria-hidden="true">
-          ↗
-        </span>
-      </a>
-      <a class="btn btn-ghost" href="#work">
-        {s.seeWork}
-      </a>
-    </div>
+    <Portrait locale={locale} class="hero-portrait" eager />
   </div>
 
   <a class="scroll-hint" href="#immersion">
