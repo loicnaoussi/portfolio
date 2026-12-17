@@ -89,7 +89,7 @@ test('security headers file is published', () => {
 });
 
 test('static assets referenced by the page exist', () => {
-  assert.ok(existsSync(new URL('favicon.svg', dist)));
+  assert.ok(existsSync(new URL('loicode.svg', dist)));
   assert.ok(existsSync(new URL('images/loic.webp', dist)));
   for (let i = 0; i < 160; i++) {
     assert.ok(existsSync(new URL(`sequence/frame_${String(i).padStart(3, '0')}.webp`, dist)), `frame ${i}`);
