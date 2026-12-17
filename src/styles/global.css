@@ -925,6 +925,7 @@
 }
 .pgal {
   grid-column: 1 / -1;
+  order: 3; /* after the screenshot, which even cards move to order 2 */
   padding-top: 22px;
   border-top: 1px solid var(--color-line);
 }
