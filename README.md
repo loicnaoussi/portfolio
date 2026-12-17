@@ -1,4 +1,6 @@
-# loicnaoussi.dev
+# loicode
+
+Live at **https://loicode.netlify.app**.
 
 Personal portfolio of **Loïc Joel Naoussi**: Aspiring MLOps Engineer · Full-Stack Web & Mobile Developer.
 
@@ -9,7 +11,7 @@ repository and is updated at the end of each month through pull requests.
 
 [Astro](https://astro.build) (static output, English at `/`, French at `/fr/`), Tailwind CSS v4, self-hosted
 fonts. No tracker, no third-party request. A strict hash-based Content Security Policy is generated at build
-time (no inline styles or scripts), and `public/_headers` adds the HTTP security headers on Cloudflare Pages.
+time (no inline styles or scripts), and `public/_headers` adds the HTTP security headers.
 
 The page is immersive on wide screens (3D fly-through of the projects) and falls back to a simple list on
 phones, without JavaScript, and when the visitor prefers reduced motion.

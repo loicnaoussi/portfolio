@@ -64,6 +64,10 @@ for (const [locale, html] of Object.entries(pages)) {
     assert.equal((html.match(/data-step="/g) ?? []).length, 5);
   });
 
+  test(`${locale}: canonical URL is on loicode.netlify.app`, () => {
+    assert.match(html, /<link rel="canonical" href="https:\/\/loicode\.netlify\.app\//);
+  });
+
   test(`${locale}: no phone number is published`, () => {
     assert.doesNotMatch(html, /\+237|tel:/);
   });

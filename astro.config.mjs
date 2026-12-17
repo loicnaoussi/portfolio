@@ -4,7 +4,8 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://loicnaoussi.dev',
+  // Public address until a custom domain (loicnaoussi.dev) is bought. Canonical and hreflang URLs use it.
+  site: 'https://loicode.netlify.app',
   trailingSlash: 'ignore',
   i18n: {
     defaultLocale: 'en',
