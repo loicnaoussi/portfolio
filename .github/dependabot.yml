@@ -18,3 +18,8 @@ updates:
         patterns: ['astro', '@astrojs/*']
       tailwind:
         patterns: ['tailwindcss', '@tailwindcss/*']
+    ignore:
+      # astro check refuses TypeScript 7 ("does not currently support TypeScript 7.0"); its
+      # replacement for 7.1+ is still experimental. Remove this once Astro supports it.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
