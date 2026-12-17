@@ -5,18 +5,30 @@ import { z } from 'astro/zod';
 /** A string written in both site languages. */
 const text = z.object({ en: z.string().min(1), fr: z.string().min(1) });
 
+/** A screenshot published from public/images/work. */
+const shot = z.string().regex(/^\/images\/work\/[\w-]+\.webp$/);
+
 const projects = defineCollection({
   loader: file('src/content/projects.yaml'),
   schema: z.object({
     order: z.number().int(),
     title: z.string(),
-    label: text, // short tag on the floating card, e.g. "SaaS"
-    sub: text,
+    visual: z.enum(['klnda', 'cleaneda', 'oss']), // the illustration drawn on the card
+    kind: text,
+    status: text,
     summary: text,
-    bullets: z.array(text).min(1),
+    stats: z.array(z.object({ value: z.string(), label: text })).length(3),
+    role: text,
+    tags: z.array(z.string()).min(1),
     link: z.object({ href: z.string(), label: text }),
-    image: z.object({ src: z.string().startsWith('/images/'), alt: text }).optional(),
-    theme: z.enum(['gold', 'royal', 'sky', 'brown', 'outline']),
+    // Real screenshots, on sample data only. Without a preview the card shows a drawn illustration.
+    preview: z
+      .object({
+        main: z.object({ src: shot, alt: text, bar: z.string() }), // bar: what the window title shows
+        phone: z.object({ src: shot, alt: text }).optional(),
+      })
+      .optional(),
+    gallery: z.array(z.object({ src: shot, alt: text, caption: text })).optional(),
   }),
 });
 

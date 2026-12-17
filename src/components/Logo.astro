@@ -1,0 +1,19 @@
+---
+/**
+ * The loicode mark: "</>" where the slash is the l of Loïc and the closing bracket a c,
+ * followed by an orange data point. Drawn with paths, so it needs no font.
+ */
+interface Props {
+  size?: number;
+  class?: string;
+}
+const { size = 32, class: className } = Astro.props;
+---
+
+<svg class={className} width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+  <rect width="64" height="64" rx="16" fill="#0a0a0c"></rect>
+  <path d="M17 22 L8 32 L17 42" fill="none" stroke="#c6ff3d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+  <path d="M27 46 L31 16" stroke="#f4f1ea" stroke-width="5.5" stroke-linecap="round"></path>
+  <path d="M50 25.5 A8.5 8.5 0 1 0 50 38.5" fill="none" stroke="#c6ff3d" stroke-width="5.5" stroke-linecap="round"></path>
+  <circle cx="57.5" cy="32" r="2.6" fill="#ff7a45"></circle>
+</svg>

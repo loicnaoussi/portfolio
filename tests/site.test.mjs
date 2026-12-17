@@ -49,10 +49,23 @@ for (const [locale, html] of Object.entries(pages)) {
     }
   });
 
-  test(`${locale}: one h1, the name`, () => {
+  test(`${locale}: exactly one h1, the headline`, () => {
     const h1 = html.match(/<h1\b[^>]*>/g) ?? [];
     assert.equal(h1.length, 1);
-    assert.match(h1[0], /aria-label="Loïc Naoussi"/);
+  });
+
+  test(`${locale}: the loicode logo and the name are on the page`, () => {
+    assert.match(html, /loi<b>code<\/b>/);
+    assert.match(html, /Loïc Joel Naoussi/);
+  });
+
+  test(`${locale}: the sequence has a still image fallback and five steps`, () => {
+    assert.match(html, /class="seq-still"[^>]*src="\/sequence\/frame_120\.webp"|src="\/sequence\/frame_120\.webp"[^>]*class="seq-still"/);
+    assert.equal((html.match(/data-step="/g) ?? []).length, 5);
+  });
+
+  test(`${locale}: no phone number is published`, () => {
+    assert.doesNotMatch(html, /\+237|tel:/);
   });
 }
 
@@ -75,8 +88,10 @@ test('security headers file is published', () => {
   assert.match(headers, /frame-ancestors 'none'/);
 });
 
-test('static assets referenced by the CSS exist', () => {
-  assert.ok(existsSync(new URL('art.css', dist)));
-  assert.ok(existsSync(new URL('images/loic-mosaic.webp', dist)));
-  assert.ok(existsSync(new URL('images/loic-mosaic@2x.webp', dist)));
+test('static assets referenced by the page exist', () => {
+  assert.ok(existsSync(new URL('loicode.svg', dist)));
+  assert.ok(existsSync(new URL('images/loic.webp', dist)));
+  for (let i = 0; i < 160; i++) {
+    assert.ok(existsSync(new URL(`sequence/frame_${String(i).padStart(3, '0')}.webp`, dist)), `frame ${i}`);
+  }
 });

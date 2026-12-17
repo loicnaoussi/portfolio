@@ -1,108 +1,111 @@
-# Work shown in the fly-through, in order. Client work only with the client's written agreement,
-# screenshots on sample data only. OPEP is NOT listed: no agreement from its owner.
+# Project cards, in order. Client work only with the client's agreement, on sample data.
+# OPEP is NOT listed: no agreement from its owner.
+
 - id: klnda
   order: 1
-  title: klnda
-  theme: gold
-  label: { en: SaaS, fr: SaaS }
-  sub:
-    en: Bilingual SaaS · in production at klnda.cm
-    fr: SaaS bilingue · en production sur klnda.cm
+  title: KLNDA
+  visual: klnda
+  kind: { en: 'SaaS · Appointment booking', fr: 'SaaS · Prise de rendez-vous' }
+  status: { en: 'Shipped · live', fr: 'Livré · en ligne' }
   summary:
-    en: Appointment booking for businesses in Cameroon, FR/EN. Built for a client from the specification and UI design to production, then handed over.
-    fr: Prise de rendez-vous pour les entreprises au Cameroun, en français et en anglais. Construit pour un client, du cahier des charges et du design jusqu'à la mise en production, puis remis au client.
-  bullets:
-    - en: 'No double booking: enforced by a PostgreSQL exclusion constraint.'
-      fr: "Aucune double réservation : garanti par une contrainte d'exclusion PostgreSQL."
-    - en: MTN MoMo and Orange Money through SasPay, HMAC-signed.
-      fr: MTN MoMo et Orange Money via SasPay, avec signature HMAC.
-    - en: Reminders by WhatsApp, email and SMS fallback.
-      fr: Rappels par WhatsApp, e-mail et SMS de secours.
+    en: Bilingual FR/EN appointment booking platform for salons, clinics and beauty institutes, built for a client under contract and handed over.
+    fr: Plateforme bilingue FR/EN de prise de rendez-vous pour salons, cliniques et instituts, développée pour un client sous contrat puis remise au client.
+  stats:
+    - value: '0'
+      label:
+        en: double booking possible, thanks to a PostgreSQL constraint
+        fr: double réservation possible, grâce à une contrainte PostgreSQL
+    - value: '2'
+      label: { en: 'mobile payments: MTN MoMo and Orange Money', fr: 'paiements mobiles : MTN MoMo et Orange Money' }
+    - value: '3'
+      label: { en: 'reminder channels: WhatsApp, email and SMS', fr: 'canaux de rappel : WhatsApp, e-mail et SMS' }
+  role:
+    en: Specification, data model, desktop and mobile UI design, development, production release.
+    fr: Cahier des charges, modélisation des données, design UI desktop et mobile, développement, mise en production.
+  tags: [React, TypeScript, Fastify, PostgreSQL, SasPay, Cloud Run]
   link:
     href: https://klnda.cm
-    label: { en: Visit klnda.cm, fr: Voir klnda.cm }
-  image:
-    src: /images/work/klnda-home.webp
-    alt:
-      en: 'klnda home page: book a barber without a phone call'
-      fr: "Page d'accueil de klnda : réserver un barbier sans passer un appel"
-
-- id: famili
-  order: 2
-  title: Famili
-  theme: royal
-  label: { en: Family app, fr: Appli famille }
-  sub:
-    en: Personal project · mobile app
-    fr: Projet personnel · application mobile
-  summary:
-    en: A mobile app to run family life in one place.
-    fr: Une application mobile pour organiser la vie de famille au même endroit.
-  bullets:
-    - en: Shared tasks for the whole family.
-      fr: Des tâches partagées par toute la famille.
-    - en: A family group chat.
-      fr: Une discussion de groupe familiale.
-    - en: Appointments and events.
-      fr: Les rendez-vous et les événements.
-  link:
-    href: '#contact'
-    label: { en: Ask about it, fr: En savoir plus }
+    label: { en: 'Visit klnda.cm', fr: 'Visiter klnda.cm' }
+  preview:
+    main:
+      src: /images/work/klnda-landing.webp
+      bar: klnda.cm
+      alt:
+        en: 'klnda home page: book a beauty appointment without a phone call'
+        fr: "Page d'accueil de klnda : réserver un rendez-vous beauté sans passer un appel"
+    phone:
+      src: /images/work/klnda-mobile-search.webp
+      alt:
+        en: klnda on a phone, searching for salons with their next free slot
+        fr: klnda sur téléphone, la recherche de salons avec leur prochain créneau libre
+  gallery:
+    - src: /images/work/klnda-pro.webp
+      caption: { en: Business dashboard, fr: Espace entreprise }
+      alt:
+        en: The business dashboard with onboarding steps and the day's figures
+        fr: "L'espace entreprise avec les étapes de démarrage et les chiffres du jour"
+    - src: /images/work/klnda-mobile-business.webp
+      caption: { en: Booking on a phone, fr: Réservation sur téléphone }
+      alt:
+        en: Choosing a service on a salon page, on a phone
+        fr: "Le choix d'un service sur la page d'un salon, sur téléphone"
+    - src: /images/work/klnda-receipt.webp
+      caption: { en: Payment receipt, fr: Reçu de paiement }
+      alt:
+        en: A subscription receipt paid by Orange Money, on sample data
+        fr: Un reçu d'abonnement payé par Orange Money, sur des données d'exemple
 
 - id: cleaneda
-  order: 3
+  order: 2
   title: cleaneda
-  theme: sky
-  label: { en: Python, fr: Python }
-  sub:
-    en: Open source · Python · MIT
-    fr: Open source · Python · MIT
+  visual: cleaneda
+  kind: { en: 'Data · Python library', fr: 'Data · Bibliothèque Python' }
+  status: { en: 'Open source', fr: 'Open source' }
   summary:
-    en: Data cleaning and exploratory data analysis in one scikit-learn-style pipeline.
-    fr: Le nettoyage et l'analyse exploratoire des données dans un seul pipeline, dans le style de scikit-learn.
-  bullets:
-    - en: A .fit() / .transform() API for types, missing values, duplicates and outliers.
-      fr: Une API .fit() / .transform() pour les types, les valeurs manquantes, les doublons et les valeurs aberrantes.
-    - en: Exports the exact steps it applied as a JSON/YAML config you can replay.
-      fr: Exporte les étapes appliquées dans une configuration JSON/YAML que l'on peut rejouer.
-    - en: Before/after EDA report in HTML with Plotly charts.
-      fr: Rapport d'analyse avant/après en HTML, avec des graphiques Plotly.
+    en: Data cleaning and exploratory analysis pipeline, written in the scikit-learn style so it fits data analysts' habits.
+    fr: "Pipeline de nettoyage et d'analyse exploratoire de données, écrit dans le style de scikit-learn pour s'intégrer aux habitudes des data analysts."
+  stats:
+    - value: EDA
+      label: { en: 'automated exploratory analysis', fr: 'analyse exploratoire automatisée' }
+    - value: fit
+      label: { en: 'same logic as scikit-learn: fit, transform', fr: 'même logique que scikit-learn : fit, transform' }
+    - value: Py
+      label: { en: 'Python, pandas, scikit-learn', fr: 'Python, pandas, scikit-learn' }
+  role:
+    en: API design, object-oriented programming, data cleaning and exploration.
+    fr: Conception de l'API, programmation orientée objet, nettoyage et exploration des données.
+  tags: [Python, pandas, scikit-learn, OOP]
   link:
     href: https://github.com/loicnaoussi/cleaneda
-    label: { en: View on GitHub, fr: Voir sur GitHub }
+    label: { en: 'See on GitHub', fr: 'Voir sur GitHub' }
 
-- id: repo-doctor
-  order: 4
-  title: repo-doctor
-  theme: brown
-  label: { en: TypeScript, fr: TypeScript }
-  sub:
-    en: Open source · TypeScript
-    fr: Open source · TypeScript
+- id: open-source
+  order: 3
+  title: Open source
+  visual: oss
+  kind: { en: 'Contributions · TypeScript', fr: 'Contributions · TypeScript' }
+  status: { en: 'Merged upstream', fr: 'Fusionné en amont' }
   summary:
-    en: Diagnoses public repositories from the point of view of a new contributor.
-    fr: Diagnostique les dépôts publics du point de vue d'un nouveau contributeur.
-  bullets:
-    - en: Written in TypeScript.
-      fr: Écrit en TypeScript.
+    en: French as a third UI language for Taskdesk, contributions to hiero-hackers/sdk-automations, and repo-doctor, a tool that checks a public repository from a new contributor's point of view.
+    fr: "Le français comme troisième langue de l'interface de Taskdesk, des contributions à hiero-hackers/sdk-automations, et repo-doctor, un outil qui diagnostique un dépôt public du point de vue d'un nouveau contributeur."
+  stats:
+    - value: '#4050'
+      label: { en: 'French UI language for Taskdesk', fr: "le français dans l'interface de Taskdesk" }
+    - value: '#63'
+      label: { en: 'Claude Code Skill for sdk-automations', fr: 'Skill Claude Code pour sdk-automations' }
+    - value: '#83'
+      label: { en: 'Prettier integration', fr: 'intégration de Prettier' }
+  role:
+    en: 'Full professional workflow: fork, issue first, DCO sign-off, rebase, CI, code review.'
+    fr: "Workflow professionnel complet : fork, issue d'abord, signature DCO, rebase, intégration continue, revues de code."
+  tags: [TypeScript, i18n, Git, CI, Code review]
   link:
-    href: https://github.com/loicnaoussi/repo-doctor
-    label: { en: View on GitHub, fr: Voir sur GitHub }
-
-- id: mlops
-  order: 5
-  title: MLOps, soon
-  theme: outline
-  label: { en: MLOps, soon, fr: MLOps, bientôt }
-  sub:
-    en: Next chapter
-    fr: Prochain chapitre
-  summary:
-    en: Now learning to put ML models in production, in public. Follow along in the learning log.
-    fr: J'apprends à mettre des modèles de ML en production, en public. Suivez-moi dans le journal d'apprentissage.
-  bullets:
-    - en: Monthly entries in the MLOps learning log.
-      fr: Une entrée par mois dans le journal d'apprentissage MLOps.
-  link:
-    href: '#log'
-    label: { en: Open the log, fr: Ouvrir le journal }
+    href: https://github.com/loicnaoussi
+    label: { en: 'See on GitHub', fr: 'Voir sur GitHub' }
+  preview:
+    main:
+      src: /images/work/taskdesk-settings-fr.webp
+      bar: Taskdesk
+      alt:
+        en: Taskdesk settings in French, with Français selected next to English and Deutsch
+        fr: Les paramètres de Taskdesk en français, avec Français choisi à côté d'English et Deutsch

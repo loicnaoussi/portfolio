@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import SectionHead from './SectionHead.astro';
 import { t, type Locale } from '../i18n/ui';
 
 interface Props {
@@ -7,33 +8,105 @@ interface Props {
 }
 const { locale } = Astro.props;
 const s = t(locale);
-const items = (await getCollection('journey')).sort((a, b) => a.data.order - b.data.order);
+const journey = (await getCollection('journey')).map((e) => e.data).sort((a, b) => a.order - b.order);
+const log = (await getCollection('log')).map((e) => e.data).sort((a, b) => b.month.localeCompare(a.month));
+const oss = (await getCollection('oss')).map((e) => e.data).sort((a, b) => a.order - b.order);
+const monthName = (m: string) =>
+  new Date(`${m}-01T00:00:00Z`).toLocaleDateString(locale === 'en' ? 'en-GB' : 'fr-FR', {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
 ---
 
-<section id="journey" aria-labelledby="journey-title">
-  <div class="mx-auto flex max-w-[1200px] flex-wrap gap-14 px-6 py-28">
-    <div class="io flex flex-[1_1_320px] flex-col gap-3">
-      <p class="rv kicker m-0">{s.journeyKicker}</p>
-      <h2 id="journey-title" class="rv display m-0 text-5xl text-white md:text-[64px] [--d:.1s]">
-        {s.journeyTitle}
-      </h2>
-      <p class="rv m-0 text-[15px] leading-relaxed text-sky [--d:.2s]">{s.journeyText}</p>
-    </div>
-    <ol
-      class="jlist relative m-0 flex min-w-0 flex-[999_1_560px] list-none flex-col gap-[34px] border-l-2 border-amber/50 py-0 pr-0 pl-8"
-      data-jlist
-    >
-      <li aria-hidden="true" class="jline"></li>
-      {items.map((j) => (
-        <li class="jitem io relative flex flex-col gap-1.5">
-          <span aria-hidden="true" class="jdot absolute top-1 -left-[42px] size-4 rounded-full border-[3px] border-navy bg-gold" />
-          <span class="rv font-mono text-[13px] text-sky">
-            {j.data.when[locale]} · {j.data.kind[locale]}
+<section class="section" id="journey">
+  <div class="wrap">
+    <SectionHead num="04" kicker={s.journeyKicker} title={s.journeyTitle} />
+
+    <div class="jgrid">
+      <figure class="portrait rv">
+        <img src="/images/loic.webp" width="674" height="900" loading="lazy" decoding="async" alt={s.portraitAlt} />
+        <figcaption>
+          <span class="pname">Loïc Joel Naoussi</span>
+          <span class="pplace">{s.place}</span>
+          <span class="pchips">
+            <span>MLOps</span>
+            <span>Full-stack</span>
           </span>
-          <h3 class="rv m-0 text-[21px] font-semibold text-white [--d:.08s]">{j.data.title[locale]}</h3>
-          <p class="rv m-0 text-[15px] leading-relaxed [--d:.16s]">{j.data.detail[locale]}</p>
-        </li>
-      ))}
-    </ol>
+        </figcaption>
+      </figure>
+
+      <div class="jcol">
+        <div class="bio rv">
+          {s.bio.map((p) => (
+            <p>{p}</p>
+          ))}
+        </div>
+
+        <h3 class="jsub rv">{s.expTitle}</h3>
+        <ol class="timeline">
+          {journey.map((j) => (
+            <li class="rv">
+              <span class="jwhen">{j.when[locale]}</span>
+              <div>
+                <p class="jtitle">{j.title[locale]}</p>
+                <p class="jdetail">
+                  <span class="jkind">{j.kind[locale]}</span> {j.detail[locale]}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <h3 class="jsub rv">{s.skillsTitle}</h3>
+        <dl class="skills rv">
+          {s.skills.map((sk) => (
+            <div>
+              <dt>{sk.k}</dt>
+              <dd>{sk.v}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="log">
+  <div class="wrap">
+    <SectionHead num="05" kicker={s.logKicker} title={s.logTitle} />
+    <div class="loggrid">
+      <div class="rv">
+        {log.length === 0 ? (
+          <p class="logempty">
+            <span class="cursor" aria-hidden="true" />
+            {s.logEmpty}
+          </p>
+        ) : (
+          <ol class="loglist">
+            {log.map((e) => (
+              <li>
+                <span class="jwhen">{monthName(e.month)}</span>
+                <p class="jtitle">{e.title[locale]}</p>
+                <p class="jdetail">{e.summary[locale]}</p>
+              </li>
+            ))}
+          </ol>
+        )}
+      </div>
+      <div class="oss rv">
+        <h3 class="jsub">{s.ossTitle}</h3>
+        <ul>
+          {oss.map((o) => (
+            <li>
+              <a href={o.href} target="_blank" rel="noopener noreferrer">
+                <span class="repo-name">{o.repo}</span>
+                <span class="repo-desc">{o.what[locale]}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
   </div>
 </section>

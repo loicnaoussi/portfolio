@@ -1,0 +1,36 @@
+---
+import { t, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const s = t(locale);
+const rows = [
+  ['React', 'TypeScript', 'Astro', 'Next.js', 'Node.js', 'Fastify', 'PostgreSQL', 'MongoDB', 'Firebase'],
+  ['Flutter', 'Python', 'pandas', 'scikit-learn', 'R', 'Tailwind CSS', 'Docker', 'Cloud Run', 'Claude Code'],
+];
+---
+
+<section class="marquee" aria-label={s.stackLabel}>
+  {rows.map((row, r) => (
+    <div class={r === 1 ? 'mq-row mq-rev' : 'mq-row'}>
+      <ul class="mq-track">
+        {row.map((item) => (
+          <li>
+            {item}
+            <span aria-hidden="true">✦</span>
+          </li>
+        ))}
+      </ul>
+      <ul class="mq-track" aria-hidden="true">
+        {row.map((item) => (
+          <li>
+            {item}
+            <span>✦</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</section>

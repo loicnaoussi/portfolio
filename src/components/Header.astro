@@ -1,0 +1,64 @@
+---
+import Logo from './Logo.astro';
+import { t, localePath, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const s = t(locale);
+const other: Locale = locale === 'en' ? 'fr' : 'en';
+const links = [
+  ['work', s.nav.work],
+  ['offer', s.nav.offer],
+  ['method', s.nav.method],
+  ['journey', s.nav.journey],
+  ['contact', s.nav.contact],
+] as const;
+---
+
+<header class="hdr" data-hdr>
+  <div class="wrap hdr-in">
+    <a class="brand" href={localePath(locale)} aria-label={s.home}>
+      <Logo size={38} />
+      <span class="brand-word" aria-hidden="true">
+        loi<b>code</b>
+      </span>
+    </a>
+
+    <nav id="site-nav" class="nav" aria-label={locale === 'en' ? 'Main' : 'Principale'}>
+      <ul>
+        {links.map(([id, label]) => (
+          <li>
+            <a href={`#${id}`} data-nav-link>
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a class="btn btn-lime nav-cta" href="#contact" data-nav-link>
+        {s.workWithMe}
+      </a>
+    </nav>
+
+    <div class="hdr-r">
+      <span class="clock" aria-hidden="true">
+        <span class="dot"></span>Yaoundé <time data-clock>--:--:--</time>
+      </span>
+      <a class="lang" href={localePath(other)} hreflang={other} lang={other} aria-label={s.otherLang.label}>
+        {s.otherLang.code}
+      </a>
+      <a class="btn btn-light hdr-cta" href="#contact">
+        {s.workWithMe}
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu>
+        <span class="menu-lines" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
+        <span class="menu-txt menu-open">{s.menu}</span>
+        <span class="menu-txt menu-close">{s.closeMenu}</span>
+      </button>
+    </div>
+  </div>
+</header>

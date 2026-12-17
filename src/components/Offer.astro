@@ -1,0 +1,55 @@
+---
+import SectionHead from './SectionHead.astro';
+import { t, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const s = t(locale);
+---
+
+<section class="section" id="offer">
+  <div class="wrap">
+    <SectionHead num="02" kicker={s.offerKicker} title={s.offerTitle} text={s.offerText} />
+    <div class="offer">
+      {s.offer.map((o, i) => (
+        <article class={i === 0 ? 'ocard ocard-dev rv' : 'ocard ocard-data rv'}>
+          <div class="ohead">
+            <h3>{o.title}</h3>
+            <span class="oglyph" aria-hidden="true">
+              {o.glyph}
+            </span>
+          </div>
+          <p class="oline">{o.line}</p>
+          <ol class="olist">
+            {o.items.map((item, j) => (
+              <li>
+                <span class="onum">{String(j + 1).padStart(2, '0')}</span>
+                {item}
+              </li>
+            ))}
+          </ol>
+        </article>
+      ))}
+    </div>
+    <p class="onote rv">
+      <span aria-hidden="true">+</span> {s.offerNote}
+    </p>
+  </div>
+</section>
+
+<section class="section" id="method">
+  <div class="wrap">
+    <SectionHead num="03" kicker={s.methodKicker} title={s.methodTitle} />
+    <ol class="method">
+      {s.method.map((m, i) => (
+        <li class="mstep rv">
+          <span class="mnum">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{m.t}</h3>
+          <p>{m.d}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
