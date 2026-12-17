@@ -20,70 +20,97 @@ const days = locale === 'en' ? ['M', 'T', 'W', 'T', 'F', 'S', 'S'] : ['L', 'M', 
     <div class="plist">
       {projects.map((p, i) => (
         <article class="pcard rv">
-          <div class={`pvis pvis-${p.visual}`} aria-hidden="true">
-            {p.visual === 'klnda' && (
-              <div class="mock-k">
+          {p.preview && (
+            <div class={`pvis pvis-${p.visual} pvis-shot`}>
+              <figure class={p.preview.phone ? 'shot-win has-phone' : 'shot-win'}>
                 <div class="mk-bar">
                   <i />
                   <i />
                   <i />
-                  <span>klnda.cm</span>
+                  <span>{p.preview.main.bar}</span>
                 </div>
-                <div class="mk-days">
-                  {days.map((d, j) => (
-                    <span class={j === 3 ? 'on' : ''}>{d}</span>
-                  ))}
+                <img src={p.preview.main.src} width="1280" height="800" loading="lazy" decoding="async" alt={p.preview.main.alt[locale]} />
+              </figure>
+              {p.preview.phone && (
+                <figure class="shot-phone">
+                  <img
+                    src={p.preview.phone.src}
+                    width="390"
+                    height="844"
+                    loading="lazy"
+                    decoding="async"
+                    alt={p.preview.phone.alt[locale]}
+                  />
+                </figure>
+              )}
+            </div>
+          )}
+          {!p.preview && (
+            <div class={`pvis pvis-${p.visual}`} aria-hidden="true">
+              {p.visual === 'klnda' && (
+                <div class="mock-k">
+                  <div class="mk-bar">
+                    <i />
+                    <i />
+                    <i />
+                    <span>klnda.cm</span>
+                  </div>
+                  <div class="mk-days">
+                    {days.map((d, j) => (
+                      <span class={j === 3 ? 'on' : ''}>{d}</span>
+                    ))}
+                  </div>
+                  <div class="mk-slots">
+                    <span>09:00</span>
+                    <span class="on">10:30</span>
+                    <span>14:00</span>
+                  </div>
+                  <div class="mk-pay">
+                    <span class="momo">MoMo</span>
+                    <span class="orange">Orange</span>
+                    <span class="wa">WhatsApp</span>
+                  </div>
+                  <span class="mk-ok">✓ {locale === 'en' ? 'Booked' : 'Réservé'}</span>
                 </div>
-                <div class="mk-slots">
-                  <span>09:00</span>
-                  <span class="on">10:30</span>
-                  <span>14:00</span>
+              )}
+              {p.visual === 'cleaneda' && (
+                <div class="mock-c">
+                  <div class="mc-code">
+                    <span class="ln">
+                      <span class="kw">from</span> cleaneda <span class="kw">import</span> Cleaner
+                    </span>
+                    <span class="ln">
+                      df = Cleaner().<span class="fn">fit_transform</span>(df)
+                    </span>
+                    <span class="ln cm"># types · missing · duplicates · outliers</span>
+                  </div>
+                  <div class="mc-bars">
+                    <i class="b1" />
+                    <i class="b2" />
+                    <i class="b3" />
+                    <i class="b4" />
+                    <i class="b5" />
+                  </div>
                 </div>
-                <div class="mk-pay">
-                  <span class="momo">MoMo</span>
-                  <span class="orange">Orange</span>
-                  <span class="wa">WhatsApp</span>
+              )}
+              {p.visual === 'oss' && (
+                <div class="mock-o">
+                  <div class="mo-pr">
+                    <span class="mo-badge">⑂ Merged</span>
+                    <span class="mo-num">PR #4050</span>
+                  </div>
+                  <div class="mo-graph">
+                    <i class="l1" />
+                    <i class="l2" />
+                    <b class="d1" />
+                    <b class="d2" />
+                    <b class="d3" />
+                  </div>
+                  <p class="mo-line">taskdeskdev/taskdesk ← loicnaoussi:feat/french-ui</p>
                 </div>
-                <span class="mk-ok">✓ {locale === 'en' ? 'Booked' : 'Réservé'}</span>
-              </div>
-            )}
-            {p.visual === 'cleaneda' && (
-              <div class="mock-c">
-                <div class="mc-code">
-                  <span class="ln">
-                    <span class="kw">from</span> cleaneda <span class="kw">import</span> Cleaner
-                  </span>
-                  <span class="ln">
-                    df = Cleaner().<span class="fn">fit_transform</span>(df)
-                  </span>
-                  <span class="ln cm"># types · missing · duplicates · outliers</span>
-                </div>
-                <div class="mc-bars">
-                  <i class="b1" />
-                  <i class="b2" />
-                  <i class="b3" />
-                  <i class="b4" />
-                  <i class="b5" />
-                </div>
-              </div>
-            )}
-            {p.visual === 'oss' && (
-              <div class="mock-o">
-                <div class="mo-pr">
-                  <span class="mo-badge">⑂ Merged</span>
-                  <span class="mo-num">PR #4050</span>
-                </div>
-                <div class="mo-graph">
-                  <i class="l1" />
-                  <i class="l2" />
-                  <b class="d1" />
-                  <b class="d2" />
-                  <b class="d3" />
-                </div>
-                <p class="mo-line">taskdeskdev/taskdesk ← loicnaoussi:feat/french-ui</p>
-              </div>
-            )}
-          </div>
+              )}
+            </div>
+          )}
 
           <div class="pbody">
             <p class="pmeta">
@@ -115,6 +142,24 @@ const days = locale === 'en' ? ['M', 'T', 'W', 'T', 'F', 'S', 'S'] : ['L', 'M', 
               {p.link.label[locale]} <span aria-hidden="true">↗</span>
             </a>
           </div>
+
+          {p.gallery && (
+            <div class="pgal">
+              <p class="pgal-title">{s.previews}</p>
+              <ul>
+                {p.gallery.map((g) => (
+                  <li>
+                    <a href={g.src} target="_blank" rel="noopener">
+                      <img src={g.src} loading="lazy" decoding="async" alt={g.alt[locale]} />
+                      <span>
+                        {g.caption[locale]} <span aria-hidden="true">↗</span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </article>
       ))}
     </div>

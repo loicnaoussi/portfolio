@@ -1,5 +1,6 @@
 # Project cards, in order. Client work only with the client's agreement, on sample data.
 # OPEP is NOT listed: no agreement from its owner.
+
 - id: klnda
   order: 1
   title: KLNDA
@@ -25,6 +26,34 @@
   link:
     href: https://klnda.cm
     label: { en: 'Visit klnda.cm', fr: 'Visiter klnda.cm' }
+  preview:
+    main:
+      src: /images/work/klnda-landing.webp
+      bar: klnda.cm
+      alt:
+        en: 'klnda home page: book a beauty appointment without a phone call'
+        fr: "Page d'accueil de klnda : réserver un rendez-vous beauté sans passer un appel"
+    phone:
+      src: /images/work/klnda-mobile-search.webp
+      alt:
+        en: klnda on a phone, searching for salons with their next free slot
+        fr: klnda sur téléphone, la recherche de salons avec leur prochain créneau libre
+  gallery:
+    - src: /images/work/klnda-pro.webp
+      caption: { en: Business dashboard, fr: Espace entreprise }
+      alt:
+        en: The business dashboard with onboarding steps and the day's figures
+        fr: "L'espace entreprise avec les étapes de démarrage et les chiffres du jour"
+    - src: /images/work/klnda-mobile-business.webp
+      caption: { en: Booking on a phone, fr: Réservation sur téléphone }
+      alt:
+        en: Choosing a service on a salon page, on a phone
+        fr: "Le choix d'un service sur la page d'un salon, sur téléphone"
+    - src: /images/work/klnda-receipt.webp
+      caption: { en: Payment receipt, fr: Reçu de paiement }
+      alt:
+        en: A subscription receipt paid by Orange Money, on sample data
+        fr: Un reçu d'abonnement payé par Orange Money, sur des données d'exemple
 
 - id: cleaneda
   order: 2
@@ -73,3 +102,10 @@
   link:
     href: https://github.com/loicnaoussi
     label: { en: 'See on GitHub', fr: 'Voir sur GitHub' }
+  preview:
+    main:
+      src: /images/work/taskdesk-settings-fr.webp
+      bar: Taskdesk
+      alt:
+        en: Taskdesk settings in French, with Français selected next to English and Deutsch
+        fr: Les paramètres de Taskdesk en français, avec Français choisi à côté d'English et Deutsch
