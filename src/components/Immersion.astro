@@ -1,0 +1,42 @@
+---
+import { t, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const s = t(locale);
+---
+
+<!--
+  Scroll-driven image sequence (160 frames in /sequence). Without JavaScript, with reduced motion
+  or with Save-Data, it stays a still image and a list of the five steps.
+-->
+<section class="seq" id="immersion" data-seq aria-label={s.immersion}>
+  <div class="seq-stick">
+    <canvas class="seq-canvas" data-seq-canvas aria-hidden="true"></canvas>
+    <img
+      class="seq-still"
+      src="/sequence/frame_120.webp"
+      width="1280"
+      height="720"
+      loading="lazy"
+      decoding="async"
+      alt={locale === 'en' ? 'Glowing particles forming a code bracket symbol' : 'Des particules lumineuses qui forment un symbole de code'}
+    />
+    <p class="seq-load" data-seq-load aria-hidden="true">
+      {s.immersion} · {s.loading} <span data-seq-pct>0</span>%
+    </p>
+    <ol class="seq-steps">
+      {s.steps.map((st, i) => (
+        <li class="seq-step" data-step={i}>
+          <span class="seq-k">{st.k}</span>
+          <span class="seq-t">{st.t}</span>
+        </li>
+      ))}
+    </ol>
+    <div class="seq-bar" aria-hidden="true">
+      <span data-seq-bar></span>
+    </div>
+  </div>
+</section>

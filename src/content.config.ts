@@ -10,13 +10,14 @@ const projects = defineCollection({
   schema: z.object({
     order: z.number().int(),
     title: z.string(),
-    label: text, // short tag on the floating card, e.g. "SaaS"
-    sub: text,
+    visual: z.enum(['klnda', 'cleaneda', 'oss']), // the illustration drawn on the card
+    kind: text,
+    status: text,
     summary: text,
-    bullets: z.array(text).min(1),
+    stats: z.array(z.object({ value: z.string(), label: text })).length(3),
+    role: text,
+    tags: z.array(z.string()).min(1),
     link: z.object({ href: z.string(), label: text }),
-    image: z.object({ src: z.string().startsWith('/images/'), alt: text }).optional(),
-    theme: z.enum(['gold', 'royal', 'sky', 'brown', 'outline']),
   }),
 });
 

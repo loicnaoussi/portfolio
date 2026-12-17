@@ -1,0 +1,30 @@
+---
+/** "( 01 ) Work" kicker, big title, optional text and a count on the right, as on the original site. */
+interface Props {
+  num: string;
+  kicker: string;
+  title: string;
+  text?: string;
+  count?: number;
+}
+const { num, kicker, title, text, count } = Astro.props;
+---
+
+<div class="shead rv">
+  <p class="kicker">
+    <span class="paren">(</span>
+    {num}
+    <span class="paren">)</span> {kicker}
+  </p>
+  <div class="shead-row">
+    <h2 class="stitle">{title}</h2>
+    {count !== undefined && (
+      <p class="scount" aria-hidden="true">
+        <span class="paren">(</span>
+        {String(count).padStart(2, '0')}
+        <span class="paren">)</span>
+      </p>
+    )}
+  </div>
+  {text && <p class="stext">{text}</p>}
+</div>
