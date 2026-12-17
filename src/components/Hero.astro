@@ -24,10 +24,24 @@ const parts: Part[] = [...split(h.a), { text: h.data, kind: 'data' }, ...split(h
         <li>{tag}</li>
       ))}
     </ul>
-    <p class="status">
-      <span class="dot"></span>
-      {s.status}
-    </p>
+    <div class="me">
+      <img
+        class="me-photo"
+        src="/images/loic-avatar.webp"
+        width="240"
+        height="240"
+        decoding="async"
+        fetchpriority="high"
+        alt={s.portraitAlt}
+      />
+      <div class="me-text">
+        <p class="me-name">Loïc Joel Naoussi</p>
+        <p class="status">
+          <span class="dot"></span>
+          {s.status}
+        </p>
+      </div>
+    </div>
 
     <h1 class="headline">
       {parts.map((p) => (
