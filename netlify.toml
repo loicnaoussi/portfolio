@@ -1,0 +1,6 @@
+# Netlify builds the site from this repository on every push to main: it installs the
+# dependencies itself, the Node version comes from .nvmrc, and the security headers from
+# public/_headers.
+[build]
+  command = "npm run build"
+  publish = "dist"

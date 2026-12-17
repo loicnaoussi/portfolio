@@ -1,5 +1,8 @@
-/** Public contact details: only what Loïc chose to publish (no phone number). */
-export const email = 'hello@loicnaoussi.dev';
+/**
+ * Public contact details: only what Loïc chose to publish (no phone number). The Gmail address
+ * was already public on his previous site; switch to hello@<domain> once a domain is bought.
+ */
+export const email = 'naoussiloicjoel@gmail.com';
 
 export const links = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/lo%C3%AFc-joel-naoussi-178a9a454' },
