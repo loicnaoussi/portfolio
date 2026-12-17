@@ -25,7 +25,8 @@ npm run check      # type and template checks
 npm run format     # Prettier
 ```
 
-Node 24 (see `.nvmrc`).
+Node 24 (see `.nvmrc`). Every file is checked out with LF line endings, also on Windows
+(`.gitattributes`), so Prettier and CI see the same bytes on every machine.
 
 ## Monthly update
 
