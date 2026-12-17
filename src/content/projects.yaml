@@ -79,6 +79,25 @@
     href: https://github.com/loicnaoussi/cleaneda
     label: { en: 'See on GitHub', fr: 'Voir sur GitHub' }
 
+  preview:
+    main:
+      src: /images/work/cleaneda-report.webp
+      bar: report.html
+      alt:
+        en: 'cleaneda EDA report: column summary and correlation matrix of a cleaned sample dataset'
+        fr: "Rapport d'analyse de cleaneda : résumé des colonnes et matrice de corrélation d'un jeu de données d'exemple nettoyé"
+  gallery:
+    - src: /images/work/cleaneda-changes.webp
+      caption: { en: Before / after cleaning, fr: Avant / après le nettoyage }
+      alt:
+        en: 'Column changes: types corrected and missing values filled, 31 rows removed'
+        fr: 'Les changements par colonne : types corrigés et valeurs manquantes complétées, 31 lignes retirées'
+    - src: /images/work/cleaneda-code.webp
+      caption: { en: The API, fr: "L'API" }
+      alt:
+        en: 'The cleaneda API: one pipeline, fit_transform, replayable YAML config and an HTML report'
+        fr: "L'API de cleaneda : un pipeline, fit_transform, une configuration YAML rejouable et un rapport HTML"
+
 - id: open-source
   order: 3
   title: Open source
