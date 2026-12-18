@@ -658,12 +658,35 @@
 .seq.is-live .seq-load[hidden] {
   display: none;
 }
+/* A soft, slightly blurred veil rises from the bottom so the captions read on any frame,
+   while the particles stay untouched in the middle of the screen. */
+.seq.is-live .seq-stick::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 46%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(rgb(13 13 16 / 0), rgb(13 13 16 / 0.7) 45%, rgb(13 13 16 / 0.92));
+  backdrop-filter: blur(2px);
+  mask-image: linear-gradient(transparent, #000 40%);
+}
 .seq.is-live .seq-steps {
   position: absolute;
   inset: auto 0 12vh;
+  z-index: 2;
   display: block;
   margin: 0;
   text-align: center;
+}
+.seq.is-live .seq-k {
+  display: inline-block;
+  justify-self: center; /* the step is a grid: keep the pill as wide as its text */
+  margin-bottom: 4px;
+  padding: 5px 12px;
+  border: 1px solid rgb(198 255 61 / 0.25);
+  border-radius: 999px;
+  background: rgb(13 13 16 / 0.7);
 }
 .seq.is-live .seq-step {
   position: absolute;
@@ -681,7 +704,13 @@
 }
 .seq.is-live .seq-t {
   font-size: clamp(26px, 4.4vw, 56px);
-  text-shadow: 0 2px 30px rgb(0 0 0 / 0.8);
+  text-shadow:
+    0 1px 2px rgb(0 0 0 / 0.9),
+    0 4px 30px rgb(0 0 0 / 0.85);
+}
+.seq.is-live .seq-bar,
+.seq.is-live .seq-load {
+  z-index: 2;
 }
 .seq.is-live .seq-bar {
   display: block;
